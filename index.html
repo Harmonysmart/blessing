@@ -7,7 +7,7 @@
     <!-- Google Fonts - Inter for clean, precise modern typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <style>
         /* --- Modern Warm & Vibrant Design Variables --- */
@@ -24,6 +24,7 @@
             --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
             --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
             --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --font-display: 'Fraunces', serif;
         }
 
         /* --- Global Resets & Micro-Animations --- */
@@ -60,10 +61,11 @@
 
         /* --- Refined Typography --- */
         h2 {
-            font-size: 2rem;
-            font-weight: 700;
+            font-family: var(--font-display);
+            font-size: 2.1rem;
+            font-weight: 600;
             color: var(--brand-blue);
-            letter-spacing: -0.5px;
+            letter-spacing: -0.3px;
             margin-bottom: 40px;
             position: relative;
         }
@@ -74,7 +76,7 @@
             width: 40px;
             height: 3px;
             background: var(--brand-orange);
-            margin-top: 10px;
+            margin-top: 14px;
             border-radius: 2px;
         }
 
@@ -102,14 +104,27 @@
         }
 
         .logo {
-            font-size: 1.25rem;
-            font-weight: 800;
-            letter-spacing: 0.5px;
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
             color: var(--brand-blue);
+            line-height: 1.2;
         }
 
         .logo span {
             color: var(--brand-orange);
+        }
+
+        .logo .tagline {
+            display: block;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.62rem;
+            font-weight: 500;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--text-color);
+            margin-top: 3px;
         }
 
         .header-contact {
@@ -132,7 +147,7 @@
         /* --- Split Grid Hero Module --- */
         .hero {
             position: relative;
-            min-height: 75vh;
+            min-height: 78vh;
             background: linear-gradient(135deg, #ffffff 0%, var(--brand-light-orange) 100%);
             display: flex;
             align-items: center;
@@ -141,26 +156,19 @@
             border-bottom: 1px solid var(--border-color);
         }
 
-        .video-container {
-            position: absolute;
-            right: 0;
-            top: 0;
-            width: 50%;
-            height: 100%;
-            clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);
-        }
-
-        .video-bg {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+        .hero-grid {
+            position: relative;
+            z-index: 2;
+            width: 90%;
+            max-width: 1180px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 50px;
+            align-items: center;
         }
 
         .hero-content {
-            position: relative;
-            z-index: 2;
-            width: 50%;
-            padding: 0 5%;
             animation: fadeInUp 0.8s ease;
         }
 
@@ -169,23 +177,35 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
+        .hero .eyebrow {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--brand-orange-hover);
+            margin-bottom: 18px;
+        }
+
         .hero h1 {
-            font-size: 3.5rem;
-            font-weight: 800;
+            font-family: var(--font-display);
+            font-size: 3.7rem;
+            font-weight: 600;
             color: var(--brand-blue);
-            line-height: 1.1;
-            margin-bottom: 20px;
-            letter-spacing: -1.5px;
+            line-height: 1.08;
+            margin-bottom: 22px;
+            letter-spacing: -1px;
         }
 
         .hero h1 span {
+            font-style: italic;
             color: var(--brand-orange);
         }
 
         .hero p {
-            font-size: 1.05rem;
+            font-size: 1.08rem;
             color: var(--text-color);
-            margin-bottom: 30px;
+            margin-bottom: 32px;
             max-width: 480px;
         }
 
@@ -208,6 +228,93 @@
             background-color: var(--brand-orange-hover);
             transform: translateY(-2px);
             box-shadow: 0 6px 20px rgba(234, 88, 12, 0.4);
+        }
+
+        /* --- Redesigned Video Showcase Panel --- */
+        .video-showcase {
+            position: relative;
+        }
+
+        .video-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg), 0 30px 60px -20px rgba(15, 23, 42, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .video-bg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .video-frame::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(15,23,42,0) 55%, rgba(15,23,42,0.55) 100%);
+            pointer-events: none;
+        }
+
+        .video-frame .frame-caption {
+            position: absolute;
+            left: 22px;
+            right: 22px;
+            bottom: 20px;
+            z-index: 2;
+            color: #fff;
+        }
+
+        .video-frame .frame-caption .cap-title {
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .video-frame .frame-caption .cap-sub {
+            font-size: 0.78rem;
+            color: rgba(255,255,255,0.85);
+            letter-spacing: 0.4px;
+        }
+
+        .video-showcase .float-badge {
+            position: absolute;
+            top: -18px;
+            right: -18px;
+            z-index: 3;
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: var(--shadow-lg);
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .video-showcase .float-badge .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--brand-orange);
+            flex-shrink: 0;
+            box-shadow: 0 0 0 4px var(--brand-light-orange);
+        }
+
+        .video-showcase .float-badge .badge-txt {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--brand-blue);
+            line-height: 1.1;
+        }
+
+        .video-showcase .float-badge .badge-sub {
+            font-size: 0.68rem;
+            color: var(--text-color);
         }
 
         /* --- Editorial Intro Section --- */
@@ -253,10 +360,11 @@
         }
 
         .hall-info h3 {
-            font-size: 1.5rem;
+            font-family: var(--font-display);
+            font-size: 1.55rem;
             color: var(--brand-blue);
             margin-bottom: 12px;
-            font-weight: 700;
+            font-weight: 600;
         }
 
         .tag-container {
@@ -280,6 +388,246 @@
             color: var(--text-color);
             margin-bottom: 20px;
         }
+
+.price-table {
+    margin-top: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.9rem;
+}
+
+.price-row:last-child {
+    border-bottom: none;
+}
+
+.price-row span {
+    color: var(--brand-blue);
+    font-weight: 600;
+}
+
+.price-row strong {
+    color: var(--brand-orange);
+    font-size: 0.95rem;
+}
+
+.advance-row {
+    background: var(--brand-light-orange);
+}
+
+.advance-row strong {
+    color: #16a34a;
+}
+
+.pricing-showcase{
+    margin-top:20px;
+    margin-bottom:25px;
+}
+
+.pricing-title{
+    color:var(--brand-blue);
+    margin-bottom:15px;
+    font-size:1rem;
+    font-weight:700;
+}
+
+.pricing-card{
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+    border:1px solid var(--border-color);
+}
+
+.pricing-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 18px;
+    background:white;
+    border-bottom:1px solid #edf2f7;
+    transition:.3s;
+}
+
+.pricing-item:last-child{
+    border-bottom:none;
+}
+
+.pricing-item:hover{
+    background:#fff7ed;
+    transform:translateX(5px);
+}
+
+.pricing-day{
+    font-weight:600;
+    color:var(--brand-blue);
+    font-size:.9rem;
+}
+
+.pricing-price{
+    font-weight:800;
+    color:var(--brand-orange);
+}
+
+.premium-day{
+    background:linear-gradient(
+        135deg,
+        #fff7ed,
+        #ffedd5
+    );
+}
+
+.advance-payment{
+    background:linear-gradient(
+        135deg,
+        #ecfdf5,
+        #d1fae5
+    );
+}
+
+.advance-payment .pricing-price{
+    color:#059669;
+}
+
+.pricing-toggle{
+    width:100%;
+    border:none;
+    background:linear-gradient(
+        135deg,
+        var(--brand-orange),
+        var(--brand-orange-hover)
+    );
+    color:white;
+    padding:15px 20px;
+    border-radius:12px;
+    font-size:1rem;
+    font-weight:700;
+    cursor:pointer;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:12px;
+    transition:.3s;
+}
+
+.pricing-toggle:hover{
+    transform:translateY(-2px);
+}
+
+.toggle-icon{
+    font-size:1.4rem;
+    transition:.3s;
+}
+
+.pricing-content{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .4s ease;
+}
+
+.pricing-content.active{
+    max-height:500px;
+}
+
+.pricing-content.active + .toggle-icon{
+    transform:rotate(45deg);
+}
+
+.pricing-content {
+    margin-top: 20px;
+    border: 2px solid var(--brand-orange);
+    border-radius: 15px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 8px 20px rgba(234, 88, 12, 0.15);
+    transition: all 0.4s ease;
+}
+
+.pricing-content:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(234, 88, 12, 0.25);
+}
+
+.pricing-card {
+    padding: 10px;
+}
+
+.pricing-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    border-bottom: 1px solid #e5e7eb;
+    transition: all 0.3s ease;
+}
+
+.pricing-item:last-child {
+    border-bottom: none;
+}
+
+.pricing-item:hover {
+    background: #fff7ed;
+    padding-left: 22px;
+}
+
+.pricing-day {
+    font-weight: 600;
+    color: var(--brand-blue);
+}
+
+.pricing-price {
+    font-weight: 700;
+    color: var(--brand-orange);
+}
+
+.premium-day {
+    background: linear-gradient(90deg, #fff7ed, #ffedd5);
+}
+
+.advance-payment {
+    background: linear-gradient(90deg, #ecfdf5, #d1fae5);
+}
+
+.advance-payment .pricing-price {
+    color: #059669;
+}
+
+.pricing-toggle {
+    width: 100%;
+    background: linear-gradient(
+        135deg,
+        var(--brand-orange),
+        var(--brand-orange-hover)
+    );
+    color: white;
+    border: none;
+    padding: 15px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.pricing-toggle:hover {
+    letter-spacing: 1px;
+}
+
+.toggle-icon {
+    font-size: 1.3rem;
+    transition: transform 0.3s ease;
+}
 
         /* --- Gallery System --- */
         .image-gallery {
@@ -504,147 +852,319 @@
         }
 
         /* --- Full Viewport Responsiveness --- */
-        @media (max-width: 992px) {
-            .hero { min-height: auto; padding: 60px 0; }
-            .video-container { display: none; }
-            .hero-content { width: 100%; text-align: center; padding: 0 5%; }
-            .hero h1 { font-size: 2.8rem; }
-            .hero p { margin: 0 auto 30px; }
-            .venues-grid { grid-template-columns: 1fr; gap: 30px; }
-        }
+       @media (max-width: 992px) {
+    .hero {
+        min-height: auto;
+        padding: 60px 0;
+    }
 
-        @media (max-width: 768px) {
-            .form-row, .contact-grid { grid-template-columns: 1fr; gap: 20px; }
-            .booking-ui-wrapper { padding: 25px; }
-            h2 { font-size: 1.6rem; }
-        }
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .video-showcase {
+        max-width: 380px;
+        margin: 0 auto;
+    }
+
+    .hero-content {
+        width: 100%;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 2.6rem;
+    }
+
+    .hero p {
+        margin: 0 auto 30px;
+    }
+
+    .venues-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
     </style>
 </head>
 <body>
 
     <!-- Header UI -->
     <header class="site-header" id="siteHeader">
-        <div class="logo">BLESSING <span>HALL</span></div>
+        <div class="logo">BLESSING <span>HALL</span><span class="tagline">The gathering paradise</span></div>
         <a href="tel:+255653787571" class="header-contact">Contact Desk</a>
     </header>
 
     <!-- Asymmetric Hero Module -->
     <section class="hero">
-        <div class="hero-content">
-            <h1>BLESSING <span>HALL</span>.</h1>
-            <p>A collection of minimal, tailored event environments across Dar es Salaam structured entirely for premium gatherings.</p>
-            <button class="btn-primary" onclick="scrollToBooking()">Book Venue</button>
+        <div class="hero-grid">
+            <div class="hero-content">
+                <span class="eyebrow">Dar es Salaam · Tabata Segerea</span>
+                <h1>BLESSING <span>HALL</span>.</h1>
+                <p>
+                 Ukumbi wa kisasa uliopo Dar es Salaam, ukiwa na mazingira bora na huduma 
+                 za kiwango cha juu kwa ajili ya hafla mbalimbali za kifahari.
+                </p>
+                <button class="btn-primary" onclick="scrollToBooking()">Book Venue</button>
+            </div>
+
+            <div class="video-showcase">
+                <div class="float-badge">
+                    <span class="dot"></span>
+                    <div>
+                        <div class="badge-txt">Now Booking</div>
+                        <div class="badge-sub">2026 Dates Open</div>
+                    </div>
+                </div>
+                <div class="video-frame">
+                    <video autoplay loop muted playsinline class="video-bg">
+                        <source src="video.mp4" type="video/mp4">
+                    </video>
+                    <div class="frame-caption">
+                        <div class="cap-title">Blessing Hall</div>
+                        <div class="cap-sub">A glimpse inside our flagship space</div>
+                    </div>
+                </div>
+            </div>
         </div>
-    
-       <div class="video-container">
-    <video autoplay loop muted playsinline class="video-bg">
-        <!-- The "./" explicitly forces the browser to look in the current active folder -->
-        <source src="video.mp4" type="video/mp4">
-    </video>
-</div>
     </section>
 
     <!-- Editorial Intro Line -->
     <section class="about-section">
         <div class="container">
-            <p class="about-text">We feature four distinctly curated layout environments customized entirely 
-                to handle tailored guest lists, custom visual sets, and dynamic celebrations securely with premium sound reinforcement architectures.</p>
+          <p class="about-text">
+            Kila ukumbi umeandaliwa kwa umakini ili kutoa mazingira bora kwa harusi, send-off, 
+            mahafali, mikutano na sherehe nyingine muhimu, huku tukihakikisha huduma za kiwango cha juu.
+          </p>
         </div>
     </section>
 
     <!-- Venues Section -->
     <section class="container" id="venues">
-        <h2>Our Venues</h2>
+        <h2>KUMBI ZETU</h2>
         <div class="venues-grid">
 
-            <!-- Card 1 -->
-            <div class="hall-card">
-                <div class="hall-info">
-                    <h3>The Big Hall</h3>
-                    <div class="tag-container">
-                        <span>800+ Guests</span>
-                        <span>Central AC</span>
-                        <span>Sound Rig</span>
-                        <span>VVIP Lounge</span>
-                    </div>
-                    <p class="desc-brief">Massive luxury indoor space designed for premium grand weddings and gala corporate events.</p>
+<!-- Card 1 -->
+<div class="hall-info">
+    <h3>Ukumbi Mkubwa</h3>
+
+    <div class="tag-container">
+        <span>Watu 300 - 700</span>
+        <span>Full AC</span>
+        <span>Viti & Meza</span>
+        <span>Generator</span>
+    </div>
+
+    <p class="desc-brief">
+       Tengeneza kumbukumbu zisizosahaulika katika ukumbi wetu mkubwa wenye huduma bora, 
+       mazingira tulivu na nafasi ya kutosha kwa wageni wako wote.
+    </p>
+
+<div class="pricing-content active">
+
+    <button class="pricing-toggle" onclick="togglePricing(this)">
+        <span>Bei za Ukumbi</span>
+        <span class="toggle-icon">+</span>
+    </button>
+
+    <div class="pricing-content">
+
+        <div class="pricing-card">
+
+            <div class="pricing-item">
+                <div class="pricing-day">
+                    📅 JUMATATU - ALHAMISI
                 </div>
-                <div class="image-gallery">
-                    <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=400&q=80" alt="Space 1">
-                    <img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=400&q=80" alt="Space 2">
-                    <img src="blessing.jpeg" alt="Space 3">
-                </div>
-                <div class="card-footer">
-                    <span class="price-tag">TZS 3,500,000</span>
-                    <button class="select-venue-btn" onclick="window.open('Big.pdf', '_blank')">Select</button>
+                <div class="pricing-price">
+                    TZS 3,000,000/=
                 </div>
             </div>
 
-            <!-- Card 2 -->
-            <div class="hall-card">
-                <div class="hall-info">
-                    <h3>The Small Hall</h3>
-                    <div class="tag-container">
-                        <span>200 Guests Max</span>
-                        <span>Air Conditioned</span>
-                        <span>Acoustic Stage</span>
-                    </div>
-                    <p class="desc-brief">Sleek, modern indoor layout optimized smoothly for workshops, board meetings, or intimate sendoffs.</p>
+            <div class="pricing-item">
+                <div class="pricing-day">
+                    📅 JUMAPILI
                 </div>
+                <div class="pricing-price">
+                    TZS 3,000,000/=
+                </div>
+            </div>
+
+            <div class="pricing-item premium-day">
+                <div class="pricing-day">
+                    ⭐ JUMAMOSI
+                </div>
+                <div class="pricing-price">
+                    TZS 3,500,000/=
+                </div>
+            </div>
+
+            <div class="pricing-item advance-payment">
+                <div class="pricing-day">
+                    💰 ADVANCE
+                </div>
+                <div class="pricing-price">
+                    TZS 1,000,000/=
+                </div>
+            </div>
+
+        </div>
+
+    </div>
                 <div class="image-gallery">
                     <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=400&q=80" alt="Space 1">
                     <img src="blessing.jpeg" alt="Space 2">
                     <img src="https://images.unsplash.com/photo-1431540015161-0bf868a2d407?auto=format&fit=crop&w=400&q=80" alt="Space 3">
                 </div>
                 <div class="card-footer">
-                    <span class="price-tag">TZS 1,800,000</span>
+                   
                     <button class="select-venue-btn" onclick="window.open('Small.pdf', '_blank')">Select</button>
                 </div>
+</div>
+</div>
+
+            <!-- Card 2 -->
+           <div class="hall-info">
+    <h3>Ukumbi Mdogo. </h3>
+
+    <div class="tag-container">
+        <span>Watu 100 - 300</span>
+        <span>Full AC</span>
+        <span>Viti & Meza</span>
+        <span>Generator</span>
+    </div>
+
+    <p class="desc-brief">
+        Fanya hafla yako kuwa ya kipekee katika ukumbi wenye nafasi kubwa, 
+        mazingira ya kuvutia na huduma zinazokidhi mahitaji yako kwa ubora wa hali ya juu.
+    </p>
+
+<div class="pricing-content active">
+
+    <button class="pricing-toggle" onclick="togglePricing(this)">
+        <span>Bei za Ukumbi</span>
+        <span class="toggle-icon">+</span>
+    </button>
+
+    <div class="pricing-content">
+
+        <div class="pricing-card">
+
+            <div class="pricing-item">
+                <div class="pricing-day">
+                    📅 JUMATATU - JUMANNE
+                </div>
+                <div class="pricing-price">
+                    TZS 1,600,000/=
+                </div>
             </div>
+
+            <div class="pricing-item">
+                <div class="pricing-day">
+                    📅 JUMATANO, ALHAMISI, JUMAPILI
+                </div>
+                <div class="pricing-price">
+                    TZS 1,800,000/=
+                </div>
+            </div>
+
+            <div class="pricing-item premium-day">
+                <div class="pricing-day">
+                    ⭐ JUMAMOSI
+                </div>
+                <div class="pricing-price">
+                    TZS 2,000,000/=
+                </div>
+            </div>
+
+            <div class="pricing-item advance-payment">
+                <div class="pricing-day">
+                    💰 ADVANCE
+                </div>
+                <div class="pricing-price">
+                    TZS 500,000/=
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+                <div class="image-gallery">
+                    <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=400&q=80" alt="Space 1">
+                    <img src="blessing.jpeg" alt="Space 2">
+                    <img src="https://images.unsplash.com/photo-1431540015161-0bf868a2d407?auto=format&fit=crop&w=400&q=80" alt="Space 3">
+                </div>
+                <div class="card-footer">
+                   
+                    <button class="select-venue-btn" onclick="window.open('Small.pdf', '_blank')">Select</button>
+                </div>
+</div>
+</div>
+
 
             <!-- Card 3 -->
-            <div class="hall-card">
-                <div class="hall-info">
-                    <h3>The Outside Hall</h3>
-                    <div class="tag-container">
-                        <span>600+ Capacity</span>
-                        <span>Paved Floor</span>
-                        <span>Power Backup</span>
-                    </div>
-                    <p class="desc-brief">Spacious open-air covered architecture providing great natural ventilation for massive lively crowds.</p>
+            <div class="hall-info">
+    <h3>Ukumbi wa Nje. </h3>
+
+    <div class="tag-container">
+        <span>Watu 300 - 700</span>
+        <span>Full AC</span>
+        <span>Viti & Meza</span>
+        <span>Generator</span>
+    </div>
+
+    <p class="desc-brief">
+        Tunatoa mazingira bora kwa harusi, send-off, mahafali na sherehe mbalimbali, 
+        huku tukihakikisha kila mgeni anapata faraja na huduma stahiki.
+    </p>
+
+<div class="pricing-content active">
+
+    <button class="pricing-toggle" onclick="togglePricing(this)">
+        <span>Bei za Ukumbi</span>
+        <span class="toggle-icon">+</span>
+    </button>
+
+    <div class="pricing-content">
+
+        <div class="pricing-card">
+
+
+
+            <div class="pricing-item premium-day">
+                <div class="pricing-day">
+                    ⭐ KILA SIKU
                 </div>
-                <div class="image-gallery">
-                    <img src="blessing.jpeg" alt="Space 1">
-                    <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=400&q=80" alt="Space 2">
-                    <img src="https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=400&q=80" alt="Space 3">
-                </div>
-                <div class="card-footer">
-                    <span class="price-tag">TZS 2,800,000</span>
-                    <button class="select-venue-btn" onclick="window.open('Outside.pdf', '_blank')">Select</button>
+                <div class="pricing-price">
+                    TZS 1,300,000/=
                 </div>
             </div>
 
-            <!-- Card 4 -->
-            <div class="hall-card">
-                <div class="hall-info">
-                    <h3>The Garden</h3>
-                    <div class="tag-container">
-                        <span>400 Guests</span>
-                        <span>Green Lawns</span>
-                        <span>Light Canopy</span>
-                    </div>
-                    <p class="desc-brief">Breathtaking landscape fields designed exceptionally for romantic ceremonies and evening cocktail setups.</p>
+            <div class="pricing-item advance-payment">
+                <div class="pricing-day">
+                    💰 ADVANCE
                 </div>
-                <div class="image-gallery">
-                    <img src="blessing.jpeg" alt="Space 1">
-                    <img src="https://images.unsplash.com/photo-1473177104440-ffee2f376098?auto=format&fit=crop&w=400&q=80" alt="Space 2">
-                    <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=400&q=80" alt="Space 3">
-                </div>
-                <div class="card-footer">
-                    <span class="price-tag">TZS 2,200,000</span>
-                    <button class="select-venue-btn" onclick="window.open('Garden.pdf', '_blank')">Select</button>
+                <div class="pricing-price">
+                    TZS 500,000/=
                 </div>
             </div>
+
+        </div>
+
+    </div>
+                <div class="image-gallery">
+                    <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=400&q=80" alt="Space 1">
+                    <img src="blessing.jpeg" alt="Space 2">
+                    <img src="https://images.unsplash.com/photo-1431540015161-0bf868a2d407?auto=format&fit=crop&w=400&q=80" alt="Space 3">
+                </div>
+                <div class="card-footer">
+                   
+                    <button class="select-venue-btn" onclick="window.open('Small.pdf', '_blank')">Select</button>
+                </div>
+</div>
+</div>
+
+
 
         </div>
     </section>
@@ -652,22 +1172,21 @@
     <!-- Booking Block -->
     <section id="booking-section" class="booking-section">
         <div class="container">
-            <h2>Book Online</h2>
+            <h2>Omba Mtandaoni</h2>
             <div class="booking-ui-wrapper">
                 <form id="bookingForm">
                     <div class="form-row">
                         <div class="form-group">
-                            <label>Venue Portion</label>
+                            <label>Chagua Ukumbi</label>
                             <select id="hallSelect" class="form-control" required onchange="calculateLivePricing()">
-                                <option value="">-- Select Space --</option>
-                                <option value="big">The Big Hall</option>
-                                <option value="small">The Small Hall</option>
-                                <option value="outside">The Outside Hall</option>
-                                <option value="garden">The Garden</option>
+                                <option value="">-- Ukumbi --</option>
+                                <option value="big">UKUMBI MKUBWA</option>
+                                <option value="small">UKUMBI MDOGO</option>
+                                <option value="outside">UKUMBI WA NJE</option>
                             </select>
                         </div>
                         <div class="form-group">
-                            <label>Target Date</label>
+                            <label>Tarehe ya Shughuli</label>
                             <input type="date" id="eventDate" class="form-control" required>
                         </div>
                     </div>
@@ -677,22 +1196,22 @@
                     </div>
                     
                     <div style="margin-bottom:25px;">
-                        <button type="button" class="verify-btn" onclick="checkLiveStatus()">Verify Live Availability</button>
+                        <button type="button" class="verify-btn" onclick="checkLiveStatus()">Hakiki Upatikanaji </button>
                         <div id="statusReport" class="status-msg"></div>
                     </div>
 
                     <div class="form-row" style="border-top:1px solid var(--border-color); padding-top:25px;">
                         <div class="form-group">
-                            <label>Full Name</label>
+                            <label>JINA KAMILI</label>
                             <input type="text" id="clientName" class="form-control" required>
                         </div>
                         <div class="form-group">
-                            <label>Phone Number</label>
+                            <label>NAMBA YA SIMU</label>
                             <input type="tel" id="clientPhone" class="form-control" placeholder="07xxxxxxxx" required>
                         </div>
                     </div>
                     
-                    <button type="submit" class="btn-primary" style="width:100%; margin-top:10px;">Submit Booking Request</button>
+                    <button type="submit" class="btn-primary" style="width:100%; margin-top:10px;">Wasilisha Maombi</button>
                 </form>
             </div>
         </div>
@@ -700,24 +1219,30 @@
 
     <!-- FAQ Accordion Module -->
     <section class="container" style="border-top:1px solid var(--border-color); padding-top:60px;">
-        <h2>Frequently Asked Questions</h2>
+        <h2>Maswali Mbalimbali</h2>
         <div style="max-width: 800px; margin-top: 20px;">
             <div class="accordion-item">
                 <div class="accordion-header" onclick="toggleAccordion(this)">
-                    <span>What is included in the base booking fee?</span>
+                    <span>Je, malipo ya awali ya ukumbi yanahusisha huduma gani?</span>
                     <span class="accordion-icon">+</span>
                 </div>
                 <div class="accordion-content">
-                    <p>The base rate covers standard security structures, clean-up operations, full backup generator support, and layout access elements up to 8 hours absolute.</p>
+                    <p>
+                     Gharama ya msingi ya ukumbi inajumuisha huduma za ulinzi, usafi baada ya hafla, 
+                     matumizi ya jenereta ya akiba pamoja na matumizi ya ukumbi kwa muda wa hadi saa 8.
+                    </p>
                 </div>
             </div>
             <div class="accordion-item">
                 <div class="accordion-header" onclick="toggleAccordion(this)">
-                    <span>Can we bring outside catering outfits?</span>
+                    <span>Je, inaruhusiwa kutumia huduma za upishi kutoka nje ya ukumbi?</span>
                     <span class="accordion-icon">+</span>
                 </div>
                 <div class="accordion-content">
-                    <p>Yes. Blessed Hall spaces allow certified outside food preparation vendors explicitly without layout penalties.</p>
+                    <p>
+                     Ndiyo. Ukumbi wa Blessing Hall unaruhusu matumizi ya huduma za upishi kutoka nje, 
+                     mradi watoa huduma hao wanakidhi viwango vinavyohitajika vya usalama na usafi, bila gharama yoyote ya ziada.
+                    </p>
                 </div>
             </div>
         </div>
@@ -725,7 +1250,7 @@
 
     <!-- Contact Block -->
     <section class="container">
-        <h2>Find Us</h2>
+        <h2>Wasiliana Nasi</h2>
         <div class="contact-grid">
             <div class="contact-box">
                 <h4>Office Location</h4>
@@ -880,6 +1405,20 @@ document.addEventListener("DOMContentLoaded", () => {
         dateInput.min = today;
     }
 });
+
+function togglePricing(button) {
+
+    const content = button.nextElementSibling;
+    const icon = button.querySelector(".toggle-icon");
+
+    content.classList.toggle("active");
+
+    if(content.classList.contains("active")){
+        icon.textContent = "−";
+    }else{
+        icon.textContent = "+";
+    }
+}
 </script>
 </body>
 </html>
